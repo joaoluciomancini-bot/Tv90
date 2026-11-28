@@ -1,3 +1,4 @@
+
 name: Build TV90 APK
 
 on:
@@ -23,16 +24,16 @@ jobs:
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Extract TV90 project
-        run: unzip -o TV90App-project-ci.zip -d .
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      - name: Build APK
-        run: |
-          cd TV90App
-          gradle assembleDebug
+      - name: Build TV90
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TV90-APK
-          path: TV90App/app/build/outputs/apk/debug/app-debug.apk
+          name: TV90
+          path: app/build/outputs/apk/debug/app-debug.apk
